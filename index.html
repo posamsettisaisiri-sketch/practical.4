@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Campus Dashboard</title>
+
+<style>
+
+/* CSS Variables */
+:root {
+    --bg-color: white;
+    --text-color: black;
+    --card-bg: lightblue;
+    --primary-color: blue;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+    --bg-color: black;
+    --text-color: white;
+    --card-bg: #333;
+    --primary-color: skyblue;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial;
+    transition: 0.5s;
+}
+
+header {
+    background: var(--card-bg);
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    margin: 15px;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+button {
+    background: var(--primary-color);
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+    container-type: inline-size;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    transition: 0.5s;
+    animation: move 1s;
+}
+
+/* Hover Effect */
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* Has Selector */
+.card:has(.highlight) {
+    border: 3px solid var(--primary-color);
+}
+
+/* Container Query */
+@container (max-width: 500px) {
+    .card {
+        text-align: center;
+    }
+}
+
+/* Animation */
+@keyframes move {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media(max-width: 600px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Reduced Motion */
+@media(prefers-reduced-motion: reduce) {
+    * {
+        animation: none;
+        transition: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>KL University</h2>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Events</a>
+        <a href="#">Clubs</a>
+        <a href="#">Services</a>
+    </nav>
+
+    <button onclick="changeTheme()" id="btn">
+        Dark Mode
+    </button>
+</header>
+
+<h1 align="center">Smart Campus Dashboard</h1>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Campus Events</h2>
+        <p class="highlight">Upcoming Tech Fest</p>
+        <button>View Events</button>
+    </div>
+
+    <div class="card">
+        <h2>Student Clubs</h2>
+        <p>Join different student clubs.</p>
+        <button>View Clubs</button>
+    </div>
+
+    <div class="card">
+        <h2>Announcements</h2>
+        <p>Latest college announcements.</p>
+        <button>Read More</button>
+    </div>
+
+    <div class="card">
+        <h2>Campus Services</h2>
+        <p>Library and transport services.</p>
+        <button>View Services</button>
+    </div>
+
+</div>
+
+<script>
+
+function changeTheme() {
+
+    let body = document.body;
+    let btn = document.getElementById("btn");
+
+    if (body.getAttribute("data-theme") == "dark") {
+
+        body.setAttribute("data-theme", "light");
+        btn.innerHTML = "Dark Mode";
+
+    }
+    else {
+
+        body.setAttribute("data-theme", "dark");
+        btn.innerHTML = "Light Mode";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
